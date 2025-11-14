@@ -1,0 +1,7 @@
+services:
+  c:
+    image: gcc:15.2.0
+    working_dir: /work
+    volumes:
+      - .:/work
+    command: "/bin/bash"
