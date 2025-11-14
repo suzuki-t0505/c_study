@@ -20,12 +20,12 @@ void CompltedTask(task*);
 void ShowTask(task*);
 
 int main(void) {
-  bool appStates = true;
-  int commandValue;
+  bool app_status = true;
+  int command_value;
   task* tasks_pointer = NULL;
   int task_size = 0;
 
-  while (appStates)
+  while (app_status)
   {
     printf("操作にあった番号を半角数字で入力してください。\n");
     printf("0: 終了\n");
@@ -33,12 +33,12 @@ int main(void) {
     printf("2: タスクの確認\n");
     printf("3: タスクの完了登録\n");
 
-    if (scanf("%d", &commandValue) != 1) break;
+    if (scanf("%d", &command_value) != 1) break;
 
-    switch (commandValue)
+    switch (command_value)
     {
       case 0:
-        appStates = false;
+        app_status = false;
         break;
 
       case 1:
@@ -111,7 +111,7 @@ void ShowTask(task* task) {
   printf("=========== id：%d ===========\n", task->id);
   printf("タスク名：%s\t",  task->title);
   printf("完了予定日：%s\t", datetime_str);
-  printf("%s\t", task->completed ? "完了" : "未完了");
+  printf("タスクの状態：%s\t", task->completed ? "完了" : "未完了");
   if (task->completed == true) {
     char completed_datetime_str[256];
     CreateDateTimeStr(completed_datetime_str, sizeof(completed_datetime_str), &task->completed_date);
